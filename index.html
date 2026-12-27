@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OrderFlow Pro — 쇼핑몰 주문 자동화</title>
-<meta name="description" content="주문 수집, 엑셀 검증, 송장 변환, 발송 관리를 한 곳에서. 소상공인을 위한 주문 자동화 앱 예시입니다.">
+<title>노랑조명 주문관리 — 부산 동래 노랑조명</title>
+<meta name="description" content="부산 동래 노랑조명 1800-5906 전용 시험용 주문관리. 주문 수집, 엑셀 검증, 송장 변환, 발송 관리를 한 곳에서.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💡</text></svg>">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
-:root{--bg:#f4f6fb;--surface:#fff;--ink:#172033;--muted:#68738c;--line:#e4e8f2;--brand:#4f46e5;--brand2:#7c3aed;--brand-soft:#eef2ff;--ok:#059669;--ok-bg:#ecfdf5;--warn:#d97706;--warn-bg:#fffbeb;--bad:#dc2626;--bad-bg:#fef2f2;--info:#0284c7;--info-bg:#f0f9ff;--radius:16px;--shadow:0 8px 30px rgba(23,32,51,.07)}
+:root{--bg:#fffaf0;--surface:#fff;--ink:#2b2110;--muted:#7a6a4f;--line:#f0e2bd;--brand:#d99a00;--brand2:#f5b301;--brand-soft:#fff3cf;--ok:#059669;--ok-bg:#ecfdf5;--warn:#d97706;--warn-bg:#fffbeb;--bad:#dc2626;--bad-bg:#fef2f2;--info:#0284c7;--info-bg:#f0f9ff;--radius:16px;--shadow:0 8px 30px rgba(23,32,51,.07)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
 button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--brand);text-decoration:none}
 #loginView{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
-.login-hero{background:linear-gradient(150deg,#312e81,#4f46e5 55%,#7c3aed);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
+.login-hero{background:linear-gradient(150deg,#2b2110,#6b4e00 52%,#d99a00);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.02em}
-.logo-mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#f59e0b,#f97316);display:grid;place-items:center;font-size:20px;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+ .logo-mark{width:40px;height:40px;border-radius:11px;color:#2b2110;background:linear-gradient(135deg,#ffe066,#f5b301);display:grid;place-items:center;font-size:20px;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .login-hero h1{font-size:42px;line-height:1.22;letter-spacing:-.03em;margin:18px 0 14px}
 .login-hero p{opacity:.88;max-width:480px}
 .hero-stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
@@ -29,24 +30,24 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--br
 .field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;background:#fbfcfe;outline:none;transition:.15s}
 .field input:focus,.field select:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px var(--brand-soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:11px;padding:12px 20px;font-weight:700;font-size:14.5px;transition:.15s;white-space:nowrap}
-.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 8px 18px rgba(79,70,229,.28)}
+.btn-primary{background:linear-gradient(135deg,#ffcf33,var(--brand2));color:#2b2110;box-shadow:0 8px 18px rgba(217,154,0,.30)}
 .btn-primary:hover{transform:translateY(-1px)}
 .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:#c7cede;background:#f8fafc}
 .btn-sm{padding:8px 14px;font-size:13.5px;border-radius:9px}.btn-block{width:100%}
 .login-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;margin:18px 0}
 .login-or::before,.login-or::after{content:"";flex:1;height:1px;background:var(--line)}
-.demo-box{background:var(--brand-soft);border:1px dashed #c7d2fe;border-radius:12px;padding:14px 16px;font-size:13.5px;margin-bottom:16px}
+.demo-box{background:var(--brand-soft);border:1px dashed #f0c94a;border-radius:12px;padding:14px 16px;font-size:13.5px;margin-bottom:16px}
 .demo-box b{color:var(--brand)}
 .login-err{display:none;background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:11px 14px;font-size:13.5px;margin-bottom:16px;font-weight:600}
 #appView{display:none;min-height:100vh}
 .layout{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
-.sidebar{background:#141b31;color:#cbd5e1;padding:24px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.sidebar{background:#241a08;color:#cbd5e1;padding:24px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
 .sidebar .logo{color:#fff;padding:2px 10px 20px}
 .nav-label{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#64748b;padding:16px 12px 7px}
 .nav-item{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#cbd5e1;font-weight:600;font-size:14.5px;border:none;background:none;width:100%;text-align:left;transition:.15s}
 .nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
-.nav-item.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 8px 18px rgba(79,70,229,.35)}
+.nav-item.active{background:linear-gradient(135deg,#ffcf33,var(--brand2));color:#2b2110;box-shadow:0 8px 18px rgba(217,154,0,.35)}
 .nav-item .badge{margin-left:auto;background:#f59e0b;color:#fff;font-size:11.5px;font-weight:800;border-radius:99px;padding:1px 8px}
 .sidebar-foot{margin-top:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px}
 .sidebar-foot b{color:#fff;font-size:14px}.sidebar-foot p{font-size:12.5px;color:#94a3b8;margin:4px 0 12px}
@@ -82,7 +83,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--br
 .bar-chart{display:flex;align-items:flex-end;gap:14px;height:190px;padding-top:8px}
 .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
 .bar-val{font-size:12px;font-weight:800;color:var(--brand)}
-.bar{width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#818cf8,var(--brand));min-height:5px;transition:height .5s ease}
+.bar{width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#ffe066,var(--brand));min-height:5px;transition:height .5s ease}
 .bar.today{background:linear-gradient(180deg,#fbbf24,#f97316)}
 .bar-day{font-size:12.5px;color:var(--muted);font-weight:600}
 .donut-wrap{display:flex;align-items:center;gap:22px}
@@ -128,7 +129,7 @@ tbody tr:hover{background:#fafbff}tbody tr:last-child td{border-bottom:none}
 .pager button{min-width:36px;height:36px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-weight:700}
 .pager button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
 input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);cursor:pointer}
-.dropzone{border:2.5px dashed #c7d2fe;background:linear-gradient(180deg,#fbfcff,#f5f7ff);border-radius:18px;padding:46px 24px;text-align:center;transition:.15s}
+.dropzone{border:2.5px dashed #f0c94a;background:linear-gradient(180deg,#fffdf5,#fff7dd);border-radius:18px;padding:46px 24px;text-align:center;transition:.15s}
 .dropzone.drag{border-color:var(--brand);background:var(--brand-soft)}
 .dropzone .big{font-size:46px;margin-bottom:12px}
 .dropzone h3{font-size:19px;margin-bottom:7px}
@@ -146,7 +147,7 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);cursor:poi
 .carrier-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-bottom:18px}
 .carrier{border:2px solid var(--line);background:#fff;border-radius:15px;padding:18px 14px;text-align:center;cursor:pointer;transition:.15s}
 .carrier:hover{border-color:#c7cede;transform:translateY(-2px)}
-.carrier.active{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 10px 22px rgba(79,70,229,.15)}
+.carrier.active{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 10px 22px rgba(217,154,0,.18)}
 .carrier .c-icon{font-size:27px;margin-bottom:8px}
 .carrier b{display:block;font-size:15px}.carrier span{font-size:12px;color:var(--muted)}
 .preview-code{background:#141b31;color:#a5f3fc;border-radius:14px;padding:20px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.75;overflow-x:auto;white-space:pre}
@@ -162,7 +163,7 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);cursor:poi
 .switch input:checked+i{background:var(--brand)}
 .switch input:checked+i::before{transform:translateX(23px)}
 .setting-row select,.setting-row input[type=text],.setting-row input[type=number]{padding:10px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfe;min-width:190px}
-.plan-banner{background:linear-gradient(135deg,#312e81,var(--brand2));color:#fff;border-radius:var(--radius);padding:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.plan-banner{background:linear-gradient(135deg,#2b2110,#8a6400);color:#fff;border-radius:var(--radius);padding:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 .plan-banner h3{font-size:20px;margin-bottom:5px}.plan-banner p{opacity:.88;font-size:14px}
 .plan-price{margin-left:auto;text-align:right}.plan-price b{font-size:30px}
 .plan-price span{display:block;font-size:12.5px;opacity:.85}
@@ -194,7 +195,7 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);cursor:poi
 
 /* ===== Pro upgrade: inspired by MIT admin templates (structure only, original code) ===== */
 :root{--sidebar-w:238px}
-body.dark{--bg:#0b1120;--surface:#111827;--ink:#e5e7eb;--muted:#94a3b8;--line:#1f2937;--brand-soft:#1e1b4b;--shadow:0 8px 30px rgba(0,0,0,.35)}
+body.dark{--bg:#0b1120;--surface:#111827;--ink:#e5e7eb;--muted:#94a3b8;--line:#1f2937;--brand-soft:#3a2d10;--shadow:0 8px 30px rgba(0,0,0,.35)}
 body.dark .card,body.dark .kpi,body.dark .login-card,body.dark .modal,body.dark .result-box,body.dark .step,body.dark .carrier{background:var(--surface);color:var(--ink)}
 body.dark thead th{background:#0f172a} body.dark tbody td{border-color:#1f2937} body.dark tbody tr:hover{background:#162033}
 body.dark .field input,body.dark .field select,body.dark .search-box input,body.dark .toolbar select,body.dark .chip,body.dark .btn-ghost,body.dark .pager button{background:#0f172a;color:var(--ink);border-color:var(--line)}
@@ -233,30 +234,30 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
 
 <section id="loginView">
   <div class="login-hero">
-    <div class="logo"><span class="logo-mark">📦</span> OrderFlow Pro</div>
+    <div class="logo"><span class="logo-mark">💡</span> 노랑조명 주문관리</div>
     <div>
-      <h1>주문 정리부터 송장까지,<br>매일 2시간을 돌려드립니다</h1>
-      <p>스마트스토어·쿠팡 주문 엑셀을 올리면 오류를 자동으로 찾아내고, 택배사 양식으로 한 번에 변환합니다. 혼자 운영하는 사장님을 위한 주문 자동화 앱입니다.</p>
+      <h1>노랑조명 주문부터 송장까지,<br>한 화면에서 확인하세요</h1>
+      <p>부산 동래 노랑조명 전용 시험 화면입니다. 스마트스토어·쿠팡 주문 엑셀을 올리면 오류를 찾아내고, 택배사 양식으로 변환합니다.</p>
       <div class="hero-stats">
-        <div class="hero-stat"><b>월 40시간</b><span>평균 절약 시간</span></div>
-        <div class="hero-stat"><b>99.2%</b><span>송장 오류 사전 차단</span></div>
+        <div class="hero-stat"><b>1800-5906</b><span>부산 동래 노랑조명</span></div>
+        <div class="hero-stat"><b>시험 운영</b><span>실제 주문 연동 전</span></div>
         <div class="hero-stat"><b>5개 택배사</b><span>양식 자동 변환</span></div>
       </div>
     </div>
-    <p class="hero-note">※ 이 화면은 고객 납품용 예시 앱입니다. 입력한 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+    <p class="hero-note">※ 노랑조명 시험용 화면입니다. 샘플 주문·가격은 예시이며, 입력한 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
   </div>
   <div class="login-panel">
     <form class="login-card" id="loginForm">
       <h2>다시 오셨네요 👋</h2>
       <p class="sub">계속하려면 로그인하세요.</p>
-      <div class="demo-box">체험 계정 — 아이디 <b>demo</b> · 비밀번호 <b>demo1234</b><br>또는 아래 <b>데모로 바로 시작</b> 버튼을 누르세요.</div>
+      <div class="demo-box">시험 계정 — 아이디 <b>norang</b> · 비밀번호 <b>norang1234</b><br>또는 아래 <b>시험 화면 바로 열기</b> 버튼을 누르세요.</div>
       <div class="login-err" id="loginErr">아이디 또는 비밀번호가 맞지 않습니다. 체험 계정을 확인해 주세요.</div>
       <div class="field"><label for="loginId">아이디</label><input id="loginId" type="text" placeholder="아이디를 입력하세요" autocomplete="username"></div>
       <div class="field"><label for="loginPw">비밀번호</label><input id="loginPw" type="password" placeholder="비밀번호를 입력하세요" autocomplete="current-password"></div>
       <button class="btn btn-primary btn-block" type="submit">로그인</button>
       <div class="login-or">또는</div>
-      <button class="btn btn-ghost btn-block" type="button" id="demoBtn">🚀 데모로 바로 시작하기</button>
-      <p style="text-align:center;margin-top:18px;font-size:13px;color:var(--muted)">계정이 없으신가요? <a href="#" onclick="toast('예시 앱에서는 데모 계정으로 체험하실 수 있어요.');return false">무료 체험 신청</a></p>
+      <button class="btn btn-ghost btn-block" type="button" id="demoBtn">💡 시험 화면 바로 열기</button>
+      <p style="text-align:center;margin-top:18px;font-size:13px;color:var(--muted)">계정이 없으신가요? <a href="#" onclick="toast('시험 계정으로 열어보세요. 부산 동래 노랑조명 1800-5906');return false">문의 1800-5906</a></p>
     </form>
   </div>
 </section>
@@ -264,7 +265,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
 <section id="appView">
 <div class="layout">
   <aside class="sidebar">
-    <div class="logo"><span class="logo-mark">📦</span> OrderFlow</div>
+    <div class="logo"><span class="logo-mark">💡</span> 노랑조명</div>
     <div class="nav-label">메인</div>
     <button class="nav-item active" data-view="dashboard">🏠 대시보드</button>
     <button class="nav-item" data-view="orders">🧾 주문 목록 <span class="badge" id="navIssueBadge">0</span></button>
@@ -274,17 +275,17 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
     <button class="nav-item" data-view="stats">📊 통계</button>
     <button class="nav-item" data-view="settings">⚙️ 설정</button>
     <div class="sidebar-foot">
-      <b>PRO 플랜</b>
-      <p>이번 달 처리 <span id="planUsed">0</span> / 3,000건</p>
+      <b>노랑조명 시험 운영</b>
+      <p>불러온 주문 <span id="planUsed">0</span>건</p>
       <div class="progress"><i id="planBar" style="width:0%"></i></div>
-      <p style="margin:12px 0 0">다음 결제일 2027.01.27</p>
+      <p style="margin:12px 0 0">부산 동래 노랑조명<br>1800-5906</p>
     </div>
   </aside>
 
   <main class="main">
     <div class="topbar">
       <div>
-        <div class="crumb">OrderFlow Pro · <span id="shopNameCrumb">노랑조명</span></div>
+        <div class="crumb">노랑조명 주문관리 · <span id="shopNameCrumb">부산 동래 노랑조명</span></div>
         <h2 id="pageTitle">대시보드</h2>
       </div>
       <div class="topbar-right">
@@ -294,7 +295,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
         <button class="icon-btn" id="darkBtn" title="다크모드">🌙</button>
         <button class="icon-btn" id="notiBtn" title="알림">🔔<span class="dot-badge" id="notiBadge">0</span></button>
         <button class="btn btn-ghost btn-sm" onclick="showView('upload')">＋ 주문 가져오기</button>
-        <div class="user-chip"><div class="avatar" id="avatarLetter">김</div><div><b id="userName">김태정 사장님</b><span id="userShop">노랑조명 · PRO</span></div></div>
+        <div class="user-chip"><div class="avatar" id="avatarLetter">김</div><div><b id="userName">김태정 사장님</b><span id="userShop">부산 동래 노랑조명 · 1800-5906</span></div></div>
         <button class="btn btn-ghost btn-sm" id="logoutBtn">로그아웃</button>
       </div>
     </div>
@@ -312,7 +313,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
       <div class="grid-3">
         <div class="card"><div class="card-head"><h3>🚨 SLA 위험 주문</h3><p>오래됐거나 오류·고액인 주문부터 점수순으로 보여줍니다.</p></div><div id="riskList"></div></div>
         <div class="card"><div class="card-head"><h3>🕘 최근 활동</h3><p>자동화와 처리 이력입니다.</p></div><div class="timeline" id="activityList"></div></div>
-        <div class="card"><div class="card-head"><h3>📦 재고 경고 · 자동화 건강도</h3><p>인기 상품 재고와 검증 성능 예시입니다.</p></div><div id="stockList"></div><div class="health" style="margin-top:16px"><div><b id="healthAuto">0%</b><span>자동 처리율</span></div><div><b id="healthErr">0%</b><span>오류율</span></div><div><b id="healthTime">0분</b><span>오늘 절약</span></div></div></div>
+        <div class="card"><div class="card-head"><h3>📦 재고 경고 · 자동화 건강도</h3><p>조명 상품 샘플 재고와 검증 성능 예시입니다.</p></div><div id="stockList"></div><div class="health" style="margin-top:16px"><div><b id="healthAuto">0%</b><span>자동 처리율</span></div><div><b id="healthErr">0%</b><span>오류율</span></div><div><b id="healthTime">0분</b><span>오늘 절약</span></div></div></div>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -327,7 +328,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
                 <circle cx="75" cy="75" r="60" fill="none" stroke="#eef1f8" stroke-width="19"/>
                 <circle id="donutSmart" cx="75" cy="75" r="60" fill="none" stroke="#03c75a" stroke-width="19" stroke-linecap="round"/>
                 <circle id="donutCoupang" cx="75" cy="75" r="60" fill="none" stroke="#f97316" stroke-width="19" stroke-linecap="round"/>
-                <circle id="donutSelf" cx="75" cy="75" r="60" fill="none" stroke="#4f46e5" stroke-width="19" stroke-linecap="round"/>
+                <circle id="donutSelf" cx="75" cy="75" r="60" fill="none" stroke="#d99a00" stroke-width="19" stroke-linecap="round"/>
               </svg>
               <div class="donut-center"><div><b id="donutTotal">0</b><span>전체 주문</span></div></div>
             </div>
@@ -406,7 +407,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
           <button class="btn btn-ghost btn-sm" onclick="loadSample('smart')">🟢 스마트스토어 샘플로 보기</button>
           <button class="btn btn-ghost btn-sm" onclick="loadSample('coupang')">🟠 쿠팡 샘플로 보기</button>
           <button class="btn btn-ghost btn-sm" onclick="downloadSampleCSV()">⬇ 샘플 CSV 받기</button>
-          <button class="btn btn-ghost btn-sm" onclick="resetDemoData()" style="margin-left:auto">↺ 데모 데이터 초기화</button>
+          <button class="btn btn-ghost btn-sm" onclick="resetDemoData()" style="margin-left:auto">↺ 샘플 주문 초기화</button>
         </div>
         <div id="uploadResult" style="display:none">
           <div class="result-summary">
@@ -446,7 +447,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
         <div class="preview-code" id="invoicePreview"></div>
         <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
           <button class="btn btn-primary" onclick="issueAllInvoices()">🎫 송장번호 일괄 자동발행</button>
-          <button class="btn btn-ghost" onclick="toast('예시 앱에서는 실제 택배사 접수는 연동되지 않아요. 파일 다운로드까지 체험하실 수 있습니다.')">택배사 바로 접수 (연동 예시)</button>
+          <button class="btn btn-ghost" onclick="toast('시험 화면에서는 실제 택배사 접수는 연동되지 않아요. 파일 다운로드까지 확인할 수 있습니다.')">택배사 바로 접수 (연동 예시)</button>
         </div>
       </div>
     </div>
@@ -467,7 +468,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
         <div class="card">
           <div class="card-head"><h3>수작업 vs 자동화</h3><p>주문 100건 처리 기준 비교입니다.</p></div>
           <div class="hbar-row"><span>수작업 정리</span><div class="hbar-track"><div class="hbar-fill" style="width:100%;background:#f87171"></div></div><b>6.7시간</b></div>
-          <div class="hbar-row"><span>OrderFlow</span><div class="hbar-track"><div class="hbar-fill" style="width:8%;background:var(--ok)"></div></div><b>25분</b></div>
+          <div class="hbar-row"><span>노랑조명 주문관리</span><div class="hbar-track"><div class="hbar-fill" style="width:8%;background:var(--ok)"></div></div><b>25분</b></div>
           <div class="hbar-row"><span>송장 오류</span><div class="hbar-track"><div class="hbar-fill" style="width:64%;background:#fbbf24"></div></div><b>월 12건</b></div>
           <div class="hbar-row"><span>자동 검증 후</span><div class="hbar-track"><div class="hbar-fill" style="width:6%;background:var(--brand)"></div></div><b>월 1건</b></div>
           <p class="muted">※ 업계 평균 작업 시간을 기준으로 한 예시 수치입니다. 실제 효과는 주문량과 양식에 따라 달라집니다.</p>
@@ -478,8 +479,8 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
 
     <div class="view" id="view-settings">
       <div class="plan-banner">
-        <div><h3>PRO 플랜 이용 중</h3><p>월 3,000건 처리 · 택배사 5곳 양식 · 자동 검증 · 우선 지원</p></div>
-        <div class="plan-price"><b>월 29,000원</b><span>다음 결제일 2027.01.27 · 언제든 해지 가능</span></div>
+        <div><h3>노랑조명 전용 시험 운영 중</h3><p>부산 동래 노랑조명 · 택배사 5곳 양식 · 자동 검증 · 실제 채널 연동 전 시험 화면</p></div>
+        <div class="plan-price"><b>1800-5906</b><span>부산 동래 노랑조명</span></div>
       </div>
       <div class="grid-2b">
         <div class="card">
@@ -559,15 +560,15 @@ const STATUS_PILL={"신규":"pill-gray","검증완료":"pill-info","확인필요
 const CHAN_CLASS={"스마트스토어":"chan-smart","쿠팡":"chan-coupang","자사몰":"chan-self"};
 
 let settings=Object.assign(
-  {shopName:"노랑조명",owner:"김태정",address:"부산광역시 동래구 충렬대로 123, 1층",phone:"1800-5906",
+  {shopName:"노랑조명",owner:"김태정",address:"부산광역시 동래구",phone:"1800-5906",
    autoValidate:true,autoInvoice:false,notify:true,carrier:"CJ대한통운",threshold:300000},
-  JSON.parse(localStorage.getItem("of_settings")||"{}"));
+  JSON.parse(localStorage.getItem("nr_settings")||"{}"));
 let orders=[];
 let ui={view:"dashboard",statusFilter:"",channelFilter:"",search:"",sort:"date-desc",page:1,perPage:8,selected:new Set(),carrier:settings.carrier,modalId:null};
 
 function seedOrders(){
   const names=["김민수","이영희","박철수","최지은","정대현","강수아","윤재민","한소희","오태양","서지우","문채원","배준호","신예린","권도윤","황보라","남기현","조아라","유승민","홍다은","장우진","임서연","고현우","노지민","심규태"];
-  const products=[["LED 거실등 50W 주광색",58900],["무선 센서등 3개 세트",24900],["식탁 펜던트 조명 골드",129000],["COB 라인조명 5M 24V",39700],["스마트 전구 E26 2개입",32900],["스탠드 조명 무드등",45900],["매그네틱 레일조명 1M",88000],["욕실 방습등 LED",21500]];
+  const products=[["LED 거실등 50W 주광색",58900],["식탁 펜던트 조명 골드",129000],["COB 라인조명 10M 24V 주백색",29700],["마그네틱 슬림 레일조명 1M",88000],["T5 데이온 300 주광색",5700],["T5 데이온 300 주백색",5700],["SMPS 24V 200W 유니온 안정기",44000],["무선 센서등 3개 세트",24900],["욕실 방습등 LED",21500],["스탠드 조명 무드등",45900],["스마트 전구 E26 2개입",32900],["ㄷ자방열대 클립",200]]; // 시험용 샘플 상품·가격
   const cities=["서울 강남구 테헤란로","서울 마포구 월드컵북로","부산 해운대구 센텀중앙로","부산 동래구 충렬대로","인천 연수구 컨벤시아대로","대구 수성구 동대구로","광주 서구 상무대로","대전 유성구 대학로","울산 남구 삼산로","경기 성남시 분당구 판교역로","경기 수원시 영통구 광교중앙로","제주 제주시 연북로"];
   const channels=["스마트스토어","쿠팡","자사몰"];
   const today=new Date(); today.setHours(10,0,0,0);
@@ -623,27 +624,27 @@ function revalidateAll(silent){
   saveOrders(); renderAll();
   if(!silent) toast("전체 주문 재검증 완료 — 확인 필요 "+orders.filter(o=>o.issues.length).length+"건");
 }
-function saveOrders(){try{localStorage.setItem("of_orders",JSON.stringify(orders))}catch(e){}}
+function saveOrders(){try{localStorage.setItem("nr_orders",JSON.stringify(orders))}catch(e){}}
 function loadOrders(){
-  try{const raw=localStorage.getItem("of_orders"); if(raw){orders=JSON.parse(raw); if(orders.length)return;}}catch(e){}
+  try{const raw=localStorage.getItem("nr_orders"); if(raw){orders=JSON.parse(raw); if(orders.length)return;}}catch(e){}
   orders=seedOrders(); saveOrders();
 }
-function resetDemoData(){localStorage.removeItem("of_orders");orders=seedOrders();saveOrders();ui.selected.clear();renderAll();toast("데모 데이터를 처음 상태로 되돌렸어요.");}
+function resetDemoData(){localStorage.removeItem("nr_orders");orders=seedOrders();saveOrders();ui.selected.clear();renderAll();toast("노랑조명 샘플 주문을 처음 상태로 되돌렸어요.");}
 
 function enterApp(){
-  sessionStorage.setItem("of_login","1");
+  sessionStorage.setItem("nr_login","1");
   $("#loginView").style.display="none"; $("#appView").style.display="block";
   applySettingsToForm(); renderAll();
 }
 $("#loginForm").addEventListener("submit",e=>{
   e.preventDefault();
   const id=$("#loginId").value.trim(), pw=$("#loginPw").value;
-  if(id==="demo"&&pw==="demo1234"){enterApp();toast(settings.owner+" 사장님, 환영합니다 👋");}
+  if((id==="norang"&&pw==="norang1234")||(id==="demo"&&pw==="demo1234")){enterApp();toast(settings.owner+" 사장님, 환영합니다 👋");}
   else{$("#loginErr").style.display="block";}
 });
-$("#demoBtn").addEventListener("click",()=>{enterApp();toast("데모 모드로 시작했어요. 자유롭게 눌러보세요 🚀");});
+$("#demoBtn").addEventListener("click",()=>{enterApp();toast("노랑조명 시험 화면을 열었어요 💡");});
 $("#logoutBtn").addEventListener("click",()=>{
-  sessionStorage.removeItem("of_login");
+  sessionStorage.removeItem("nr_login");
   $("#appView").style.display="none"; $("#loginView").style.display="grid";
   toast("로그아웃했어요. 데이터는 이 브라우저에 남아 있어요.");
 });
@@ -667,10 +668,10 @@ function renderAll(){
   $("#navIssueBadge").textContent=bad;
   $("#navIssueBadge").style.display=bad?"":"none";
   $("#planUsed").textContent=orders.length.toLocaleString();
-  $("#planBar").style.width=Math.min(100,orders.length/3000*100)+"%";
-  $("#shopNameCrumb").textContent=settings.shopName;
+  $("#planBar").style.width=Math.min(100,orders.length/24*100)+"%";
+  $("#shopNameCrumb").textContent="부산 동래 "+settings.shopName;
   $("#userName").textContent=settings.owner+" 사장님";
-  $("#userShop").textContent=settings.shopName+" · PRO";
+  $("#userShop").textContent=settings.shopName+" · 1800-5906";
   $("#avatarLetter").textContent=(settings.owner||"김")[0];
 }
 function sameDay(iso,ref){const d=new Date(iso);return d.getFullYear()===ref.getFullYear()&&d.getMonth()===ref.getMonth()&&d.getDate()===ref.getDate();}
@@ -1040,12 +1041,12 @@ function applySettingsToForm(){
   $("#setCarrier").value=settings.carrier;
   $("#setThreshold").value=settings.threshold;
   ui.carrier=settings.carrier;
-  const links=[["스마트스토어","🟢",true],["쿠팡","🟠",true],["자사몰 (카페24)","🟣",false]];
+  const links=[["스마트스토어","🟢",false],["쿠팡","🟠",false],["자사몰","🟣",false]];
   $("#channelLinks").innerHTML=links.map(([name,icon,on])=>`
     <div class="setting-row"><div><b>${icon} ${name}</b>
-    <p>${on?"연동됨 · 주문이 10분마다 자동 수집됩니다.":"연동하면 주문 수집이 자동화됩니다."}</p></div>
+    <p>${on?"연동됨":"시험 화면에서는 아직 연동되지 않았습니다. 엑셀 업로드로 확인하세요."}</p></div>
     <span class="pill ${on?"pill-ok":"pill-gray"} control">${on?"연동 중":"미연동"}</span>
-    <button class="btn btn-ghost btn-sm control" onclick="toast('${name} 연동은 납품 시 API 키를 등록해 연결합니다.')">${on?"설정":"연동하기"}</button></div>`).join("");
+    <button class="btn btn-ghost btn-sm control" onclick="toast('${name} 연동은 실제 운영 전환 시 별도로 연결합니다.')">${on?"설정":"연동하기"}</button></div>`).join("");
 }
 function saveSettings(){
   settings={shopName:$("#setShopName").value.trim()||settings.shopName,
@@ -1054,13 +1055,13 @@ function saveSettings(){
     autoValidate:$("#setAutoValidate").checked, autoInvoice:$("#setAutoInvoice").checked,
     notify:$("#setNotify").checked, carrier:$("#setCarrier").value,
     threshold:Number($("#setThreshold").value)||0};
-  localStorage.setItem("of_settings",JSON.stringify(settings));
+  localStorage.setItem("nr_settings",JSON.stringify(settings));
   ui.carrier=settings.carrier; renderAll();
   toast("설정을 저장했어요 ✅");
 }
 
 loadOrders();
-if(sessionStorage.getItem("of_login")==="1")enterApp();
+if(sessionStorage.getItem("nr_login")==="1")enterApp();
 
 /* ===== Pro upgrade logic (original implementation) ===== */
 function riskScore(o){let sc=(o.issues?.length||0)*30; if(o.status==="확인필요")sc+=25; if(o.amount>=settings.threshold)sc+=15; const age=(Date.now()-new Date(o.date).getTime())/864e5; if(age>2&&o.status!=="발송완료")sc+=Math.min(30,age*6); if(!o.invoice&&o.status!=="발송완료")sc+=10; return Math.round(sc)}
@@ -1094,8 +1095,8 @@ function renderPalette(q){q=q.trim().toLowerCase();const actions=[["🏠 대시�
  $("#paletteList").innerHTML=actions.map(a=>`<button class="palette-item" onclick="closePalette();${a[2]}"><span>${a[0]}<small>${a[1]}</small></span></button>`).join("")+found.map(o=>`<button class="palette-item" onclick="closePalette();openModal('${esc(o.id)}')"><span>🧾 ${esc(o.customer)} · ${esc(o.product)}<small>${esc(o.id)} · ${esc(o.status)} · ${won(o.amount)}</small></span></button>`).join("")+((!actions.length&&!found.length)?'<div class="empty">검색 결과가 없어요</div>':"")}
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette()} if(e.key==="Escape"){closePalette();closeNoti()}});
 document.addEventListener("DOMContentLoaded",()=>{
- if(localStorage.getItem("of_dark")==="1")document.body.classList.add("dark");
- const db=$("#darkBtn"); if(db)db.onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("of_dark",document.body.classList.contains("dark")?"1":"0")};
+ if(localStorage.getItem("nr_dark")==="1")document.body.classList.add("dark");
+ const db=$("#darkBtn"); if(db)db.onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("nr_dark",document.body.classList.contains("dark")?"1":"0")};
  const cb=$("#collapseBtn"); if(cb)cb.onclick=()=>document.body.classList.toggle("collapsed");
  const nb=$("#notiBtn"); if(nb)nb.onclick=()=>{renderPro();$("#notiDrawer").classList.add("open")};
  const nd=$("#notiDrawer"); if(nd)nd.addEventListener("click",e=>{if(e.target===nd)closeNoti()});
