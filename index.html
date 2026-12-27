@@ -163,10 +163,10 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);cursor:poi
 .switch input:checked+i{background:var(--brand)}
 .switch input:checked+i::before{transform:translateX(23px)}
 .setting-row select,.setting-row input[type=text],.setting-row input[type=number]{padding:10px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfe;min-width:190px}
-.plan-banner{background:linear-gradient(135deg,#2b2110,#8a6400);color:#fff;border-radius:var(--radius);padding:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.plan-banner h3{font-size:20px;margin-bottom:5px}.plan-banner p{opacity:.88;font-size:14px}
-.plan-price{margin-left:auto;text-align:right}.plan-price b{font-size:30px}
-.plan-price span{display:block;font-size:12.5px;opacity:.85}
+.shop-banner{background:linear-gradient(135deg,#2b2110,#8a6400);color:#fff;border-radius:var(--radius);padding:26px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.shop-banner h3{font-size:20px;margin-bottom:5px}.shop-banner p{opacity:.88;font-size:14px}
+.shop-contact{margin-left:auto;text-align:right}.shop-contact b{font-size:30px}
+.shop-contact span{display:block;font-size:12.5px;opacity:.85}
 .modal-back{position:fixed;inset:0;background:rgba(15,20,40,.55);display:none;place-items:center;z-index:60;padding:20px;backdrop-filter:blur(3px)}
 .modal-back.open{display:grid}
 .modal{background:#fff;border-radius:20px;width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:30px;animation:fade .2s ease}
@@ -193,7 +193,7 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);cursor:poi
 }
 @media print{.sidebar,.mobile-nav,.topbar-right,.toolbar,.pager{display:none!important}.layout{grid-template-columns:1fr}}
 
-/* ===== Pro upgrade: inspired by MIT admin templates (structure only, original code) ===== */
+/* ===== Dashboard enhancement: inspired by MIT admin templates (structure only, original code) ===== */
 :root{--sidebar-w:238px}
 body.dark{--bg:#0b1120;--surface:#111827;--ink:#e5e7eb;--muted:#94a3b8;--line:#1f2937;--brand-soft:#3a2d10;--shadow:0 8px 30px rgba(0,0,0,.35)}
 body.dark .card,body.dark .kpi,body.dark .login-card,body.dark .modal,body.dark .result-box,body.dark .step,body.dark .carrier{background:var(--surface);color:var(--ink)}
@@ -244,14 +244,14 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
         <div class="hero-stat"><b>5개 택배사</b><span>양식 자동 변환</span></div>
       </div>
     </div>
-    <p class="hero-note">※ 노랑조명 시험용 화면입니다. 샘플 주문·가격은 예시이며, 입력한 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+    <p class="hero-note">※ 노랑조명 시험용 화면입니다. 샘플 주문은 예시이며, 입력한 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
   </div>
   <div class="login-panel">
     <form class="login-card" id="loginForm">
       <h2>다시 오셨네요 👋</h2>
       <p class="sub">계속하려면 로그인하세요.</p>
       <div class="demo-box">시험 계정 — 아이디 <b>norang</b> · 비밀번호 <b>norang1234</b><br>또는 아래 <b>시험 화면 바로 열기</b> 버튼을 누르세요.</div>
-      <div class="login-err" id="loginErr">아이디 또는 비밀번호가 맞지 않습니다. 체험 계정을 확인해 주세요.</div>
+      <div class="login-err" id="loginErr">아이디 또는 비밀번호가 맞지 않습니다. 시험 계정을 확인해 주세요.</div>
       <div class="field"><label for="loginId">아이디</label><input id="loginId" type="text" placeholder="아이디를 입력하세요" autocomplete="username"></div>
       <div class="field"><label for="loginPw">비밀번호</label><input id="loginPw" type="password" placeholder="비밀번호를 입력하세요" autocomplete="current-password"></div>
       <button class="btn btn-primary btn-block" type="submit">로그인</button>
@@ -276,8 +276,8 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
     <button class="nav-item" data-view="settings">⚙️ 설정</button>
     <div class="sidebar-foot">
       <b>노랑조명 시험 운영</b>
-      <p>불러온 주문 <span id="planUsed">0</span>건</p>
-      <div class="progress"><i id="planBar" style="width:0%"></i></div>
+      <p>불러온 주문 <span id="loadedCount">0</span>건</p>
+      <div class="progress"><i id="loadedBar" style="width:0%"></i></div>
       <p style="margin:12px 0 0">부산 동래 노랑조명<br>1800-5906</p>
     </div>
   </aside>
@@ -478,9 +478,9 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
     </div>
 
     <div class="view" id="view-settings">
-      <div class="plan-banner">
+      <div class="shop-banner">
         <div><h3>노랑조명 전용 시험 운영 중</h3><p>부산 동래 노랑조명 · 택배사 5곳 양식 · 자동 검증 · 실제 채널 연동 전 시험 화면</p></div>
-        <div class="plan-price"><b>1800-5906</b><span>부산 동래 노랑조명</span></div>
+        <div class="shop-contact"><b>1800-5906</b><span>부산 동래 노랑조명</span></div>
       </div>
       <div class="grid-2b">
         <div class="card">
@@ -504,7 +504,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
         </div>
       </div>
       <div class="card">
-        <div class="card-head"><h3>채널 연동</h3><p>연동하면 주문이 자동으로 수집됩니다. (예시 화면 — 실제 연동은 납품 시 API 키로 연결합니다)</p></div>
+        <div class="card-head"><h3>채널 연동</h3><p>연동하면 주문이 자동으로 수집됩니다. (예시 화면 — 실제 채널과는 아직 연결되지 않았습니다)</p></div>
         <div id="channelLinks"></div>
       </div>
     </div>
@@ -568,21 +568,21 @@ let ui={view:"dashboard",statusFilter:"",channelFilter:"",search:"",sort:"date-d
 
 function seedOrders(){
   const names=["김민수","이영희","박철수","최지은","정대현","강수아","윤재민","한소희","오태양","서지우","문채원","배준호","신예린","권도윤","황보라","남기현","조아라","유승민","홍다은","장우진","임서연","고현우","노지민","심규태"];
-  const products=[["LED 거실등 50W 주광색",58900],["식탁 펜던트 조명 골드",129000],["COB 라인조명 10M 24V 주백색",29700],["마그네틱 슬림 레일조명 1M",88000],["T5 데이온 300 주광색",5700],["T5 데이온 300 주백색",5700],["SMPS 24V 200W 유니온 안정기",44000],["무선 센서등 3개 세트",24900],["욕실 방습등 LED",21500],["스탠드 조명 무드등",45900],["스마트 전구 E26 2개입",32900],["ㄷ자방열대 클립",200]]; // 시험용 샘플 상품·가격
+  const products=[["LED 거실등 50W 주광색",58900],["식탁 펜던트 조명 골드",129000],["COB 라인조명 10M 24V 주백색",29700],["마그네틱 슬림 레일조명 1M",88000],["T5 데이온 300 주광색",5700],["T5 데이온 300 주백색",5700],["SMPS 24V 200W 유니온 안정기",44000],["무선 센서등 3개 세트",24900],["욕실 방습등 LED",21500],["스탠드 조명 무드등",45900],["스마트 전구 E26 2개입",32900],["ㄷ자방열대 클립",200]]; // 시험용 샘플 상품
   const cities=["서울 강남구 테헤란로","서울 마포구 월드컵북로","부산 해운대구 센텀중앙로","부산 동래구 충렬대로","인천 연수구 컨벤시아대로","대구 수성구 동대구로","광주 서구 상무대로","대전 유성구 대학로","울산 남구 삼산로","경기 성남시 분당구 판교역로","경기 수원시 영통구 광교중앙로","제주 제주시 연북로"];
   const channels=["스마트스토어","쿠팡","자사몰"];
   const today=new Date(); today.setHours(10,0,0,0);
   const list=[];
   for(let i=0;i<24;i++){
     const d=new Date(today); d.setDate(d.getDate()-(i%7)); d.setHours(9+(i*3)%11,(i*17)%60);
-    const [pname,price]=products[i%products.length];
+    const [pname,unitAmount]=products[i%products.length];
     const qty=(i%5===4)?2:1;
     list.push({
       id:"202612"+String(27-(i%7)).padStart(2,"0")+String(1001+i),
       date:d.toISOString(), channel:channels[i%3], customer:names[i],
       phone:"010-"+String(2100+i*137).slice(0,4)+"-"+String(3400+i*211).slice(0,4),
       address:cities[i%cities.length]+" "+(12+i*7)+", "+(101+i)+"호",
-      product:pname, qty, amount:price*qty,
+      product:pname, qty, amount:unitAmount*qty,
       carrier:CARRIERS[i%5].name,
       invoice:String(641200000000+i*7919),
       status:STATUSES[i%5], memo:i%4===0?"부재 시 경비실에 맡겨주세요":""
@@ -667,8 +667,8 @@ function renderAll(){
   const bad=orders.filter(o=>o.issues.length).length;
   $("#navIssueBadge").textContent=bad;
   $("#navIssueBadge").style.display=bad?"":"none";
-  $("#planUsed").textContent=orders.length.toLocaleString();
-  $("#planBar").style.width=Math.min(100,orders.length/24*100)+"%";
+  $("#loadedCount").textContent=orders.length.toLocaleString();
+  $("#loadedBar").style.width=Math.min(100,orders.length/24*100)+"%";
   $("#shopNameCrumb").textContent="부산 동래 "+settings.shopName;
   $("#userName").textContent=settings.owner+" 사장님";
   $("#userShop").textContent=settings.shopName+" · 1800-5906";
@@ -840,11 +840,11 @@ const HEADER_MAP={
   address:["주소","배송지","배송주소","받는분주소","수령인주소"],
   product:["상품명","품목명","품명","상품","제품명"],
   qty:["수량","주문수량","개수"],
-  amount:["금액","결제금액","주문금액","판매금액","합계","가격"],
+  amount:["금액","주문금액","판매금액","합계"],
   invoice:["송장번호","운송장번호","송장","운송장"],
   carrier:["택배사","배송업체"],
   memo:["배송메모","배송메세지","배송요청사항","요청사항","메모"],
-  date:["주문일","주문일시","결제일","날짜"]
+  date:["주문일","주문일시","날짜"]
 };
 function mapRow(row,channel){
   const keys=Object.keys(row);
@@ -923,7 +923,7 @@ dz.addEventListener("drop",e=>handleFile(e.dataTransfer.files[0]));
 function loadSample(kind){
   const base=seedOrders().slice(0,8);
   const rows=base.map(o=>kind==="smart"
-    ?{"상품주문번호":o.id+"S","수령인":o.customer,"수령인연락처":o.phone,"배송지":o.address,"상품명":o.product,"수량":o.qty,"결제금액":o.amount,"송장번호":o.invoice}
+    ?{"상품주문번호":o.id+"S","수령인":o.customer,"수령인연락처":o.phone,"배송지":o.address,"상품명":o.product,"수량":o.qty,"주문금액":o.amount,"송장번호":o.invoice}
     :{"주문번호":o.id+"C","수취인":o.customer,"전화번호":o.phone,"주소":o.address,"상품명":o.product,"주문수량":o.qty,"주문금액":o.amount,"운송장번호":o.invoice});
   if(kind==="coupang")rows[0]["운송장번호"]=rows[1]["운송장번호"];
   ingestRows(rows,kind==="smart"?"스마트스토어 샘플":"쿠팡 샘플");
@@ -1063,9 +1063,9 @@ function saveSettings(){
 loadOrders();
 if(sessionStorage.getItem("nr_login")==="1")enterApp();
 
-/* ===== Pro upgrade logic (original implementation) ===== */
+/* ===== Dashboard enhancement logic (original implementation) ===== */
 function riskScore(o){let sc=(o.issues?.length||0)*30; if(o.status==="확인필요")sc+=25; if(o.amount>=settings.threshold)sc+=15; const age=(Date.now()-new Date(o.date).getTime())/864e5; if(age>2&&o.status!=="발송완료")sc+=Math.min(30,age*6); if(!o.invoice&&o.status!=="발송완료")sc+=10; return Math.round(sc)}
-function renderPro(){
+function renderDashboardExtras(){
  const pipe=$("#pipeline"); if(!pipe)return;
  pipe.innerHTML=STATUSES.map(st=>{const n=orders.filter(o=>o.status===st).length;const pct=orders.length?Math.round(n/orders.length*100):0;return `<button class="pipe-step" onclick="ui.statusFilter='${st}';ui.page=1;showView('orders');renderOrders()"><span>${st}</span><b>${n}건</b><em style="color:var(--brand)">${pct}%</em></button>`}).join("");
  const risks=[...orders].filter(o=>o.status!=="발송완료").map(o=>({o,sc:riskScore(o)})).sort((a,b)=>b.sc-a.sc).slice(0,5);
@@ -1098,12 +1098,12 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(localStorage.getItem("nr_dark")==="1")document.body.classList.add("dark");
  const db=$("#darkBtn"); if(db)db.onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("nr_dark",document.body.classList.contains("dark")?"1":"0")};
  const cb=$("#collapseBtn"); if(cb)cb.onclick=()=>document.body.classList.toggle("collapsed");
- const nb=$("#notiBtn"); if(nb)nb.onclick=()=>{renderPro();$("#notiDrawer").classList.add("open")};
+ const nb=$("#notiBtn"); if(nb)nb.onclick=()=>{renderDashboardExtras();$("#notiDrawer").classList.add("open")};
  const nd=$("#notiDrawer"); if(nd)nd.addEventListener("click",e=>{if(e.target===nd)closeNoti()});
  const pal=$("#palette"); if(pal)pal.addEventListener("click",e=>{if(e.target===pal)closePalette()});
  const pi=$("#paletteInput"); if(pi)pi.addEventListener("input",e=>renderPalette(e.target.value));
 });
-const _renderAll=renderAll; renderAll=function(){_renderAll();renderPro()};
+const _renderAll=renderAll; renderAll=function(){_renderAll();renderDashboardExtras()};
 </script>
 </body>
 </html>
