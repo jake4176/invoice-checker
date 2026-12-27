@@ -92,8 +92,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--br
 .donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .donut-center b{font-size:23px;display:block;line-height:1.1}
 .donut-center span{font-size:11.5px;color:var(--muted);font-weight:700}
-.legend{flex:1;display:flex;flex-direction:column;gap:11px}
-.legend-row{display:flex;align-items:center;gap:9px;font-size:14px}
+.legend{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;min-width:0}
+.legend-row{display:flex;align-items:center;gap:7px;font-size:12.5px;white-space:nowrap}
 .dot{width:11px;height:11px;border-radius:3.5px;flex:none}
 .legend-row b{margin-left:auto}.legend-row span{color:var(--muted)}
 .hbar-row{display:grid;grid-template-columns:118px 1fr 52px;align-items:center;gap:12px;margin-bottom:13px;font-size:13.5px}
@@ -122,7 +122,7 @@ tbody tr:hover{background:#fafbff}tbody tr:last-child td{border-bottom:none}
 .pill-bad{background:var(--bad-bg);color:var(--bad)}.pill-info{background:var(--info-bg);color:var(--info)}
 .pill-gray{background:#f1f5f9;color:#64748b}
 .chan{font-size:12px;font-weight:800;border-radius:7px;padding:3px 8px;white-space:nowrap}
-.chan-smart{background:#e8f7ee;color:#03a94d}.chan-coupang{background:#fdf0e6;color:#e05a00}.chan-self{background:var(--brand-soft);color:var(--brand)}
+.chan-smart{background:#e8f7ee;color:#03a94d}.chan-coupang{background:#fdf0e6;color:#e05a00}.chan-ohouse{background:#e6f7fd;color:#0284c7}.chan-11st{background:#ffe8ec;color:#e11d48}.chan-gmarket{background:#e6f4ea;color:#00803c}.chan-auction{background:#f0eafd;color:#6d28d9}.chan-ssg{background:#fef3c7;color:#92400e}.chan-lotteon{background:#fde8e8;color:#991b1b}.chan-kakao{background:#fef9c3;color:#713f12}.chan-self{background:#eef2ff;color:#4f46e5}.chan-offline{background:#f5f0e8;color:#78716c}
 .issue-tag{display:inline-block;background:var(--bad-bg);color:var(--bad);font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px;margin:1px 2px 1px 0}
 .empty{padding:56px 20px;text-align:center;color:var(--muted)}.empty .big{font-size:40px;margin-bottom:10px}
 .pager{display:flex;gap:6px;justify-content:center;margin-top:18px;flex-wrap:wrap}
@@ -237,7 +237,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
     <div class="logo"><span class="logo-mark">💡</span> 노랑조명 주문관리</div>
     <div>
       <h1>노랑조명 주문부터 송장까지,<br>한 화면에서 확인하세요</h1>
-      <p>부산 동래 노랑조명 전용 시험 화면입니다. 스마트스토어·쿠팡 주문 엑셀을 올리면 오류를 찾아내고, 택배사 양식으로 변환합니다.</p>
+      <p>부산 동래 노랑조명 전용 시험 화면입니다. 전 플랫폼(스마트스토어 · 쿠팡 · 오늘의집 · 11번가 · G마켓 · 옥션 · SSG · 롯데온 · 카카오쇼핑 · 자사몰 · 오프라인 매장) 주문 엑셀을 올리면 오류를 찾아내고, 택배사 양식으로 변환합니다.</p>
       <div class="hero-stats">
         <div class="hero-stat"><b>1800-5906</b><span>부산 동래 노랑조명</span></div>
         <div class="hero-stat"><b>시험 운영</b><span>실제 주문 연동 전</span></div>
@@ -326,9 +326,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
             <div class="donut">
               <svg width="150" height="150" viewBox="0 0 150 150">
                 <circle cx="75" cy="75" r="60" fill="none" stroke="#eef1f8" stroke-width="19"/>
-                <circle id="donutSmart" cx="75" cy="75" r="60" fill="none" stroke="#03c75a" stroke-width="19" stroke-linecap="round"/>
-                <circle id="donutCoupang" cx="75" cy="75" r="60" fill="none" stroke="#f97316" stroke-width="19" stroke-linecap="round"/>
-                <circle id="donutSelf" cx="75" cy="75" r="60" fill="none" stroke="#d99a00" stroke-width="19" stroke-linecap="round"/>
+                <g id="channelDonutSegments"></g>
               </svg>
               <div class="donut-center"><div><b id="donutTotal">0</b><span>전체 주문</span></div></div>
             </div>
@@ -363,7 +361,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
         <div class="saved-views"><span class="muted" style="font-weight:800">저장된 보기</span><button class="chip" onclick="savedView('today')">오늘 주문</button><button class="chip" onclick="savedView('issues')">오류만</button><button class="chip" onclick="savedView('high')">고액 주문</button><button class="chip" onclick="savedView('ready')">발송 준비</button><button class="chip" onclick="savedView('all')">전체 초기화</button></div>
         <div class="toolbar" id="statusChips"></div>
         <div class="toolbar">
-          <select id="channelFilter"><option value="">전체 채널</option><option>스마트스토어</option><option>쿠팡</option><option>자사몰</option></select>
+          <select id="channelFilter"><option value="">전체 채널 (11개)</option><option>스마트스토어</option><option>쿠팡</option><option>오늘의집</option><option>11번가</option><option>G마켓</option><option>옥션</option><option>SSG</option><option>롯데온</option><option>카카오쇼핑</option><option>자사몰</option><option>오프라인 매장</option></select>
           <select id="sortSelect">
             <option value="date-desc">최신순</option><option value="date-asc">오래된순</option>
             <option value="amount-desc">금액 높은순</option><option value="amount-asc">금액 낮은순</option>
@@ -390,7 +388,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
 
     <div class="view" id="view-upload">
       <div class="steps">
-        <div class="step"><div class="step-num">1</div><b>주문 엑셀 내려받기</b><p>스마트스토어·쿠팡 판매자센터에서 주문 엑셀(.xlsx)을 내려받으세요. 양식은 자동으로 인식합니다.</p></div>
+        <div class="step"><div class="step-num">1</div><b>주문 엑셀 내려받기</b><p>각 플랫폼 판매자센터에서 주문 엑셀(.xlsx)을 내려받으세요. 스마트스토어 · 쿠팡 · 오늘의집 · 11번가 · G마켓 · 옥션 · SSG · 롯데온 · 카카오쇼핑 · 자사몰 · 오프라인 매장 양식을 자동으로 인식합니다.</p></div>
         <div class="step"><div class="step-num">2</div><b>파일 올리기</b><p>송장 누락·중복, 전화번호·주소 오류, 수량 이상을 자동으로 찾아냅니다.</p></div>
         <div class="step"><div class="step-num">3</div><b>송장으로 변환</b><p>정상 주문만 골라 택배사 양식 파일로 내려받아 바로 접수하세요.</p></div>
       </div>
@@ -398,7 +396,7 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
         <div class="dropzone" id="dropzone">
           <div class="big">📥</div>
           <h3>주문 엑셀 파일을 끌어다 놓으세요</h3>
-          <p>스마트스토어 · 쿠팡 · 일반 양식을 자동 인식합니다.<br>파일은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+          <p>스마트스토어 · 쿠팡 · 오늘의집 · 11번가 · G마켓 · 옥션 · SSG · 롯데온 · 카카오쇼핑 · 자사몰 · 오프라인 매장 · 일반 양식을 자동 인식합니다.<br>파일명·헤더·판매채널 열로 플랫폼을 판별합니다.<br>파일은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
           <button class="btn btn-primary" id="pickFileBtn">파일 선택하기</button>
           <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
           <div class="format-tags"><span>.xlsx</span><span>.xls</span><span>.csv</span><span>최대 10,000행</span></div>
@@ -406,6 +404,8 @@ body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{p
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
           <button class="btn btn-ghost btn-sm" onclick="loadSample('smart')">🟢 스마트스토어 샘플로 보기</button>
           <button class="btn btn-ghost btn-sm" onclick="loadSample('coupang')">🟠 쿠팡 샘플로 보기</button>
+          <button class="btn btn-ghost btn-sm" onclick="loadSample('ohouse')">🏠 오늘의집 샘플로 보기</button>
+          <button class="btn btn-ghost btn-sm" onclick="loadSample('all')">🧩 전 플랫폼 샘플로 보기</button>
           <button class="btn btn-ghost btn-sm" onclick="downloadSampleCSV()">⬇ 샘플 CSV 받기</button>
           <button class="btn btn-ghost btn-sm" onclick="resetDemoData()" style="margin-left:auto">↺ 샘플 주문 초기화</button>
         </div>
@@ -557,7 +557,25 @@ const CARRIERS=[
 ];
 const STATUSES=["신규","검증완료","확인필요","송장발행","발송완료"];
 const STATUS_PILL={"신규":"pill-gray","검증완료":"pill-info","확인필요":"pill-warn","송장발행":"pill-ok","발송완료":"pill-ok"};
-const CHAN_CLASS={"스마트스토어":"chan-smart","쿠팡":"chan-coupang","자사몰":"chan-self"};
+const CHANNELS=[
+  {name:"스마트스토어",icon:"🟢",color:"#03c75a",cls:"chan-smart",pattern:/상품주문번호|스마트스토어|네이버쇼핑|네이버페이|naver|smartstore/i},
+  {name:"쿠팡",icon:"🟠",color:"#f97316",cls:"chan-coupang",pattern:/쿠팡|로켓배송|로켓그로스|coupang/i},
+  {name:"오늘의집",icon:"🏠",color:"#35c5f0",cls:"chan-ohouse",pattern:/오늘의집|오늘의 집|버킷플레이스|ohou|ohouse/i},
+  {name:"11번가",icon:"🔴",color:"#e11d48",cls:"chan-11st",pattern:/11번가|십일번가|11st/i},
+  {name:"G마켓",icon:"🟩",color:"#00a651",cls:"chan-gmarket",pattern:/g\s?마켓|지마켓|gmarket/i},
+  {name:"옥션",icon:"🟪",color:"#7c3aed",cls:"chan-auction",pattern:/옥션|auction/i},
+  {name:"SSG",icon:"🟨",color:"#d97706",cls:"chan-ssg",pattern:/ssg|쓱배송|신세계몰|이마트몰/i},
+  {name:"롯데온",icon:"🟥",color:"#991b1b",cls:"chan-lotteon",pattern:/롯데온|lotteon|롯데백화점몰/i},
+  {name:"카카오쇼핑",icon:"💬",color:"#eab308",cls:"chan-kakao",pattern:/카카오쇼핑|카카오톡쇼핑|카카오스토어|kakao/i},
+  {name:"자사몰",icon:"🟣",color:"#4f46e5",cls:"chan-self",pattern:/자사몰|공식몰|홈페이지주문/i},
+  {name:"오프라인 매장",icon:"🏪",color:"#78716c",cls:"chan-offline",pattern:/오프라인|매장판매|매장주문|방문구매|pos주문/i}
+];
+const CHAN_CLASS=Object.fromEntries(CHANNELS.map(c=>[c.name,c.cls]));
+function normalizeChannel(value){
+  const v=String(value||"").trim(); if(!v)return "";
+  const exact=CHANNELS.find(c=>c.name===v); if(exact)return exact.name;
+  const hit=CHANNELS.find(c=>c.pattern.test(v)); return hit?hit.name:"";
+}
 
 let settings=Object.assign(
   {shopName:"노랑조명",owner:"김태정",address:"부산광역시 동래구",phone:"1800-5906",
@@ -570,16 +588,16 @@ function seedOrders(){
   const names=["김민수","이영희","박철수","최지은","정대현","강수아","윤재민","한소희","오태양","서지우","문채원","배준호","신예린","권도윤","황보라","남기현","조아라","유승민","홍다은","장우진","임서연","고현우","노지민","심규태"];
   const products=[["LED 거실등 50W 주광색",58900],["식탁 펜던트 조명 골드",129000],["COB 라인조명 10M 24V 주백색",29700],["마그네틱 슬림 레일조명 1M",88000],["T5 데이온 300 주광색",5700],["T5 데이온 300 주백색",5700],["SMPS 24V 200W 유니온 안정기",44000],["무선 센서등 3개 세트",24900],["욕실 방습등 LED",21500],["스탠드 조명 무드등",45900],["스마트 전구 E26 2개입",32900],["ㄷ자방열대 클립",200]]; // 시험용 샘플 상품
   const cities=["서울 강남구 테헤란로","서울 마포구 월드컵북로","부산 해운대구 센텀중앙로","부산 동래구 충렬대로","인천 연수구 컨벤시아대로","대구 수성구 동대구로","광주 서구 상무대로","대전 유성구 대학로","울산 남구 삼산로","경기 성남시 분당구 판교역로","경기 수원시 영통구 광교중앙로","제주 제주시 연북로"];
-  const channels=["스마트스토어","쿠팡","자사몰"];
+  const channels=CHANNELS.map(c=>c.name);
   const today=new Date(); today.setHours(10,0,0,0);
   const list=[];
-  for(let i=0;i<24;i++){
+  for(let i=0;i<33;i++){
     const d=new Date(today); d.setDate(d.getDate()-(i%7)); d.setHours(9+(i*3)%11,(i*17)%60);
     const [pname,unitAmount]=products[i%products.length];
     const qty=(i%5===4)?2:1;
     list.push({
       id:"202612"+String(27-(i%7)).padStart(2,"0")+String(1001+i),
-      date:d.toISOString(), channel:channels[i%3], customer:names[i],
+      date:d.toISOString(), channel:channels[i%channels.length], customer:names[i%names.length],
       phone:"010-"+String(2100+i*137).slice(0,4)+"-"+String(3400+i*211).slice(0,4),
       address:cities[i%cities.length]+" "+(12+i*7)+", "+(101+i)+"호",
       product:pname, qty, amount:unitAmount*qty,
@@ -624,12 +642,12 @@ function revalidateAll(silent){
   saveOrders(); renderAll();
   if(!silent) toast("전체 주문 재검증 완료 — 확인 필요 "+orders.filter(o=>o.issues.length).length+"건");
 }
-function saveOrders(){try{localStorage.setItem("nr_orders",JSON.stringify(orders))}catch(e){}}
+function saveOrders(){try{localStorage.setItem("nr_orders_all11",JSON.stringify(orders))}catch(e){}}
 function loadOrders(){
-  try{const raw=localStorage.getItem("nr_orders"); if(raw){orders=JSON.parse(raw); if(orders.length)return;}}catch(e){}
+  try{const raw=localStorage.getItem("nr_orders_all11"); if(raw){orders=JSON.parse(raw); if(orders.length)return;}}catch(e){}
   orders=seedOrders(); saveOrders();
 }
-function resetDemoData(){localStorage.removeItem("nr_orders");orders=seedOrders();saveOrders();ui.selected.clear();renderAll();toast("노랑조명 샘플 주문을 처음 상태로 되돌렸어요.");}
+function resetDemoData(){localStorage.removeItem("nr_orders_all11");orders=seedOrders();saveOrders();ui.selected.clear();renderAll();toast("노랑조명 샘플 주문을 처음 상태로 되돌렸어요.");}
 
 function enterApp(){
   sessionStorage.setItem("nr_login","1");
@@ -668,7 +686,7 @@ function renderAll(){
   $("#navIssueBadge").textContent=bad;
   $("#navIssueBadge").style.display=bad?"":"none";
   $("#loadedCount").textContent=orders.length.toLocaleString();
-  $("#loadedBar").style.width=Math.min(100,orders.length/24*100)+"%";
+  $("#loadedBar").style.width=Math.min(100,orders.length/33*100)+"%";
   $("#shopNameCrumb").textContent="부산 동래 "+settings.shopName;
   $("#userName").textContent=settings.owner+" 사장님";
   $("#userShop").textContent=settings.shopName+" · 1800-5906";
@@ -701,16 +719,14 @@ function renderDashboard(){
   $("#weekChart").innerHTML=counts.map(c=>
     `<div class="bar-col"><span class="bar-val">${c.n}건</span><div class="bar ${c.today?"today":""}" style="height:${Math.max(4,c.n/max*128)}px"></div><span class="bar-day">${c.label}</span></div>`).join("");
 
-  const ch=["스마트스토어","쿠팡","자사몰"], colors=["#03c75a","#f97316","#4f46e5"];
-  const chN=ch.map(c=>orders.filter(o=>o.channel===c).length);
+  const chN=CHANNELS.map(c=>orders.filter(o=>o.channel===c.name).length);
   const total=Math.max(1,orders.length), C=2*Math.PI*60; let offset=0;
-  ["#donutSmart","#donutCoupang","#donutSelf"].forEach((id,i)=>{
-    const len=chN[i]/total*C, el=$(id);
-    el.setAttribute("stroke-dasharray",Math.max(0,len-3)+" "+C);
-    el.setAttribute("stroke-dashoffset",-offset); offset+=len;});
+  $("#channelDonutSegments").innerHTML=CHANNELS.map((c,i)=>{
+    const len=chN[i]/total*C, seg=len>0?`<circle cx="75" cy="75" r="60" fill="none" stroke="${c.color}" stroke-width="19" stroke-dasharray="${Math.max(0,len-2)} ${C}" stroke-dashoffset="${-offset}"><title>${c.name} ${chN[i]}건</title></circle>`:"";
+    offset+=len; return seg;}).join("");
   $("#donutTotal").textContent=orders.length;
-  $("#channelLegend").innerHTML=ch.map((c,i)=>
-    `<div class="legend-row"><span class="dot" style="background:${colors[i]}"></span>${c}<span>${Math.round(chN[i]/total*100)}%</span><b>${chN[i]}건</b></div>`).join("");
+  $("#channelLegend").innerHTML=CHANNELS.map((c,i)=>
+    `<div class="legend-row"><span class="dot" style="background:${c.color}"></span>${c.name}<span>${Math.round(chN[i]/total*100)}%</span><b>${chN[i]}건</b></div>`).join("");
 
   const ready=orders.filter(o=>!o.issues.length&&o.status!=="발송완료").length;
   const noInvoice=orders.filter(o=>!o.invoice).length;
@@ -834,17 +850,18 @@ function saveModalOrder(){
 }
 
 const HEADER_MAP={
-  id:["주문번호","상품주문번호","orderid","order_id","주문id"],
-  customer:["수령인","받는분","받는사람","수하인","구매자명","수취인","고객명","이름"],
-  phone:["연락처","전화번호","휴대폰","수령인연락처","받는분전화번호","핸드폰"],
-  address:["주소","배송지","배송주소","받는분주소","수령인주소"],
-  product:["상품명","품목명","품명","상품","제품명"],
-  qty:["수량","주문수량","개수"],
-  amount:["금액","주문금액","판매금액","합계"],
+  id:["주문번호","상품주문번호","오늘의집주문번호","주문id","orderid","order_id","원주문번호","주문코드","배송번호"],
+  channel:["채널","판매채널","주문채널","플랫폼","판매처","쇼핑몰","마켓","채널명"],
+  customer:["수령인","수령인명","수령자","받는분","받는사람","수하인","구매자명","구매자","수취인","고객명","주문자명","주문자","회원명","이름"],
+  phone:["연락처","전화번호","휴대폰","휴대폰번호","수령인연락처","수령인전화번호","수령인휴대폰","받는분전화번호","수취인연락처","주문자연락처","구매자연락처","핸드폰"],
+  address:["주소","배송지","배송주소","배송지주소","받는분주소","받는사람주소","수령인주소","수취인주소"],
+  product:["상품명","주문상품명","품목명","품명","상품","제품명","상품이름"],
+  qty:["수량","주문수량","구매수량","개수"],
+  amount:["금액","주문금액","총주문금액","실주문금액","상품금액","판매금액","주문합계","총금액","합계"],
   invoice:["송장번호","운송장번호","송장","운송장"],
-  carrier:["택배사","배송업체"],
-  memo:["배송메모","배송메세지","배송요청사항","요청사항","메모"],
-  date:["주문일","주문일시","날짜"]
+  carrier:["택배사","배송업체","택배회사","배송사"],
+  memo:["배송메모","배송메세지","배송메시지","배송요청사항","요청사항","메모","배송요청"],
+  date:["주문일","주문일시","주문일자","날짜"]
 };
 function mapRow(row,channel){
   const keys=Object.keys(row);
@@ -855,22 +872,28 @@ function mapRow(row,channel){
   return{
     id:String(pick("id")||("UP"+Date.now()+Math.floor(Math.random()*9999))),
     date:pick("date")&&!isNaN(new Date(pick("date")))?new Date(pick("date")).toISOString():new Date().toISOString(),
-    channel, customer:String(pick("customer")||"").trim(),
+    channel:normalizeChannel(pick("channel"))||channel, customer:String(pick("customer")||"").trim(),
     phone:String(pick("phone")||"").trim(), address:String(pick("address")||"").trim(),
     product:String(pick("product")||"상품명 없음"), qty:num(pick("qty"))||0,
     amount:num(pick("amount")), invoice:String(pick("invoice")||"").replace(/[^0-9]/g,""),
     carrier:String(pick("carrier")||settings.carrier), memo:String(pick("memo")||""), status:"신규", issues:[]
   };
 }
-function detectChannel(headers){
-  const h=headers.join(" ");
-  if(/상품주문번호|스마트스토어|네이버/.test(h))return"스마트스토어";
-  if(/쿠팡|로켓/.test(h))return"쿠팡";
+function detectChannel(headers,rows,sourceLabel){
+  const head=headers.join(" ");
+  const fromHead=CHANNELS.find(c=>c.pattern.test(head));
+  if(fromHead)return fromHead.name;
+  const fromLabel=normalizeChannel(sourceLabel);
+  if(fromLabel)return fromLabel;
+  const channelKeys=headers.filter(k=>HEADER_MAP.channel.includes(String(k).trim().toLowerCase().replace(/\s/g,"")));
+  for(const row of (rows||[]).slice(0,20)){
+    for(const k of channelKeys){const hit=normalizeChannel(row[k]); if(hit)return hit;}
+  }
   return"자사몰";
 }
 function ingestRows(rows,sourceLabel){
   if(!rows.length)return toast("읽을 수 있는 주문 행이 없어요. 파일 양식을 확인해 주세요.");
-  const channel=detectChannel(Object.keys(rows[0]));
+  const channel=detectChannel(Object.keys(rows[0]),rows,sourceLabel);
   const incoming=rows.map(r=>mapRow(r,channel));
   const merged=[...incoming,...orders];
   incoming.forEach(o=>{o.issues=validateOrder(o,merged);
@@ -921,12 +944,19 @@ $("#fileInput").addEventListener("change",e=>{handleFile(e.target.files[0]);e.ta
 dz.addEventListener("drop",e=>handleFile(e.dataTransfer.files[0]));
 
 function loadSample(kind){
-  const base=seedOrders().slice(0,8);
-  const rows=base.map(o=>kind==="smart"
-    ?{"상품주문번호":o.id+"S","수령인":o.customer,"수령인연락처":o.phone,"배송지":o.address,"상품명":o.product,"수량":o.qty,"주문금액":o.amount,"송장번호":o.invoice}
-    :{"주문번호":o.id+"C","수취인":o.customer,"전화번호":o.phone,"주소":o.address,"상품명":o.product,"주문수량":o.qty,"주문금액":o.amount,"운송장번호":o.invoice});
+  const base=seedOrders();
+  if(kind==="all"){
+    const rows=CHANNELS.map((c,i)=>{const o=base[i];
+      return{"판매채널":c.name,"주문번호":o.id+"A"+i,"수령인명":o.customer,"수령인연락처":o.phone,"배송지주소":o.address,"주문상품명":o.product,"주문수량":o.qty,"총주문금액":o.amount,"운송장번호":o.invoice};});
+    ingestRows(rows,"전 플랫폼 샘플"); return;
+  }
+  const rows=base.slice(0,8).map(o=>{
+    if(kind==="smart")return{"상품주문번호":o.id+"S","수령인":o.customer,"수령인연락처":o.phone,"배송지":o.address,"상품명":o.product,"수량":o.qty,"주문금액":o.amount,"송장번호":o.invoice};
+    if(kind==="ohouse")return{"오늘의집 주문번호":o.id+"O","수령인명":o.customer,"수령인연락처":o.phone,"배송지주소":o.address,"주문상품명":o.product,"주문수량":o.qty,"총주문금액":o.amount,"운송장번호":o.invoice};
+    return{"주문번호":o.id+"C","수취인":o.customer,"전화번호":o.phone,"주소":o.address,"상품명":o.product,"주문수량":o.qty,"주문금액":o.amount,"운송장번호":o.invoice};
+  });
   if(kind==="coupang")rows[0]["운송장번호"]=rows[1]["운송장번호"];
-  ingestRows(rows,kind==="smart"?"스마트스토어 샘플":"쿠팡 샘플");
+  ingestRows(rows,{smart:"스마트스토어 샘플",coupang:"쿠팡 샘플",ohouse:"오늘의집 샘플"}[kind]||"샘플");
 }
 
 function downloadBlob(content,name,type){
@@ -1009,7 +1039,7 @@ function issueAllInvoices(){
 
 function hbars(el,rows,fmt){
   const max=Math.max(1,...rows.map(r=>r[1]));
-  const colors=["#4f46e5","#03c75a","#f97316","#0284c7","#d97706","#64748b"];
+  const colors=CHANNELS.map(c=>c.color);
   el.innerHTML=rows.length?rows.map(([k,v],i)=>
     `<div class="hbar-row"><span title="${esc(k)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(k)}</span>
      <div class="hbar-track"><div class="hbar-fill" style="width:${v/max*100}%;background:${colors[i%colors.length]}"></div></div>
@@ -1025,7 +1055,7 @@ function renderStats(){
   $("#statErrorDetail").textContent="오류 "+bad+"건";
   $("#statSaved").textContent=(orders.length*4/60).toFixed(1)+"시간";
   hbars($("#channelSalesBars"),
-    ["스마트스토어","쿠팡","자사몰"].map(c=>[c,orders.filter(o=>o.channel===c).reduce((s,o)=>s+ +o.amount,0)]),
+    CHANNELS.map(c=>[c.name,orders.filter(o=>o.channel===c.name).reduce((s,o)=>s+ +o.amount,0)]),
     v=>Math.round(v/10000)+"만원");
   hbars($("#statusBars"),STATUSES.map(s=>[s,orders.filter(o=>o.status===s).length]));
   const prod={};orders.forEach(o=>prod[o.product]=(prod[o.product]||0)+ +o.qty);
@@ -1041,7 +1071,7 @@ function applySettingsToForm(){
   $("#setCarrier").value=settings.carrier;
   $("#setThreshold").value=settings.threshold;
   ui.carrier=settings.carrier;
-  const links=[["스마트스토어","🟢",false],["쿠팡","🟠",false],["자사몰","🟣",false]];
+  const links=CHANNELS.map(c=>[c.name,c.icon,false]);
   $("#channelLinks").innerHTML=links.map(([name,icon,on])=>`
     <div class="setting-row"><div><b>${icon} ${name}</b>
     <p>${on?"연동됨":"시험 화면에서는 아직 연동되지 않았습니다. 엑셀 업로드로 확인하세요."}</p></div>
@@ -1070,7 +1100,7 @@ function renderDashboardExtras(){
  pipe.innerHTML=STATUSES.map(st=>{const n=orders.filter(o=>o.status===st).length;const pct=orders.length?Math.round(n/orders.length*100):0;return `<button class="pipe-step" onclick="ui.statusFilter='${st}';ui.page=1;showView('orders');renderOrders()"><span>${st}</span><b>${n}건</b><em style="color:var(--brand)">${pct}%</em></button>`}).join("");
  const risks=[...orders].filter(o=>o.status!=="발송완료").map(o=>({o,sc:riskScore(o)})).sort((a,b)=>b.sc-a.sc).slice(0,5);
  $("#riskList").innerHTML=risks.length?risks.map(({o,sc})=>`<button class="risk-row" onclick="openModal('${esc(o.id)}')"><span class="risk-score" style="background:${sc>=60?'var(--bad-bg)':sc>=35?'var(--warn-bg)':'var(--ok-bg)'};color:${sc>=60?'var(--bad)':sc>=35?'var(--warn)':'var(--ok)'}">${sc}</span><span><b>${esc(o.customer)} · ${esc(o.product)}</b><br><span class="muted">${esc(o.id)} · ${esc(o.status)} · ${won(o.amount)} ${o.issues?.length?'· '+esc(o.issues.join(', ')):''}</span></span><span style="margin-left:auto">›</span></button>`).join(""):'<p class="muted">위험 주문이 없어요.</p>';
- const acts=[["자동 검증 완료",`전체 ${orders.length}건 중 확인필요 ${orders.filter(o=>o.issues?.length).length}건을 걸러냈어요.`],["송장 준비 상태 갱신",`발송 준비 ${orders.filter(o=>!o.issues?.length&&o.status!=="발송완료").length}건이 변환 가능합니다.`],["채널 주문 동기화 예시","스마트스토어·쿠팡 주문이 대시보드에 반영됐어요."],["마감 알림 설정","16:30 택배 마감 전에 위험 주문을 먼저 보여줍니다."]];
+ const acts=[["자동 검증 완료",`전체 ${orders.length}건 중 확인필요 ${orders.filter(o=>o.issues?.length).length}건을 걸러냈어요.`],["송장 준비 상태 갱신",`발송 준비 ${orders.filter(o=>!o.issues?.length&&o.status!=="발송완료").length}건이 변환 가능합니다.`],["채널 주문 동기화 예시","스마트스토어 · 쿠팡 · 오늘의집 · 11번가 · G마켓 · 옥션 · SSG · 롯데온 · 카카오쇼핑 · 자사몰 · 오프라인 매장 주문이 대시보드에 반영됐어요."],["마감 알림 설정","16:30 택배 마감 전에 위험 주문을 먼저 보여줍니다."]];
  $("#activityList").innerHTML=acts.map(a=>`<div class="tl-item"><b>${a[0]}</b><p>${a[1]}</p></div>`).join("");
  const prod={}; orders.forEach(o=>prod[o.product]=(prod[o.product]||0)+o.qty);
  const stocks=Object.entries(prod).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([name,q],i)=>({name,left:Math.max(2,28-q*2-i*3)}));
