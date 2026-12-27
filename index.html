@@ -191,6 +191,42 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);cursor:poi
 .setting-row{flex-direction:column;align-items:flex-start}.setting-row .control{margin-left:0}
 }
 @media print{.sidebar,.mobile-nav,.topbar-right,.toolbar,.pager{display:none!important}.layout{grid-template-columns:1fr}}
+
+/* ===== Pro upgrade: inspired by MIT admin templates (structure only, original code) ===== */
+:root{--sidebar-w:238px}
+body.dark{--bg:#0b1120;--surface:#111827;--ink:#e5e7eb;--muted:#94a3b8;--line:#1f2937;--brand-soft:#1e1b4b;--shadow:0 8px 30px rgba(0,0,0,.35)}
+body.dark .card,body.dark .kpi,body.dark .login-card,body.dark .modal,body.dark .result-box,body.dark .step,body.dark .carrier{background:var(--surface);color:var(--ink)}
+body.dark thead th{background:#0f172a} body.dark tbody td{border-color:#1f2937} body.dark tbody tr:hover{background:#162033}
+body.dark .field input,body.dark .field select,body.dark .search-box input,body.dark .toolbar select,body.dark .chip,body.dark .btn-ghost,body.dark .pager button{background:#0f172a;color:var(--ink);border-color:var(--line)}
+body.dark .chip.active{background:#e5e7eb;color:#111827}
+.icon-btn{width:40px;height:40px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;font-size:17px;position:relative}
+.icon-btn .dot-badge{position:absolute;top:-5px;right:-5px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;border-radius:99px;padding:1px 6px}
+.kbd{font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--muted);background:var(--surface)}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-bottom:18px;overflow:hidden}
+.pipe-step{position:relative;padding:20px 16px 18px 26px;background:var(--surface);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink)}
+.pipe-step:first-child{border-radius:16px 0 0 16px}.pipe-step:last-child{border-radius:0 16px 16px 0}
+.pipe-step:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:24px;height:24px;background:inherit;border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:2}
+.pipe-step:hover{background:var(--brand-soft)} .pipe-step b{font-size:26px;display:block;line-height:1.1}.pipe-step span{font-size:12.5px;color:var(--muted);font-weight:700}.pipe-step em{font-style:normal;font-size:11.5px;font-weight:800}
+.grid-3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin-bottom:18px}
+.timeline{position:relative;padding-left:22px}.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 16px}.tl-item::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.tl-item b{font-size:13.5px;display:block}.tl-item p{font-size:12.5px;color:var(--muted)}
+.risk-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:var(--ink)}
+.risk-row:last-child{border-bottom:0}.risk-score{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:900;flex:none}
+.stock-row{display:grid;grid-template-columns:1fr 90px 54px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.health{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.health div{background:var(--brand-soft);border-radius:13px;padding:14px;text-align:center}.health b{font-size:20px;display:block}.health span{font-size:12px;color:var(--muted);font-weight:700}
+.drawer-back,.palette-back{position:fixed;inset:0;background:rgba(15,20,40,.55);z-index:70;display:none}.drawer-back.open,.palette-back.open{display:block}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:min(400px,92vw);background:var(--surface);color:var(--ink);padding:26px;overflow:auto;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.noti{padding:15px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}.noti b{display:block;font-size:14px}.noti p{font-size:13px;color:var(--muted)}
+.palette{max-width:640px;margin:9vh auto 0;background:var(--surface);color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.palette input{width:100%;border:0;outline:0;padding:20px 22px;font-size:17px;background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.palette-item{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 20px;color:var(--ink);cursor:pointer}.palette-item:hover{background:var(--brand-soft)}
+.palette-item small{color:var(--muted);display:block}
+.saved-views{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+body.collapsed .layout{grid-template-columns:76px 1fr} body.collapsed .sidebar{padding:24px 10px} body.collapsed .nav-item{justify-content:center;font-size:0} body.collapsed .nav-item::first-letter{font-size:19px} body.collapsed .nav-label,body.collapsed .sidebar-foot,body.collapsed .sidebar .logo{font-size:0} body.collapsed .sidebar .logo-mark{font-size:20px}
+.cutoff{background:linear-gradient(135deg,#7c2d12,#ea580c);color:#fff;border-radius:16px;padding:20px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.cutoff b{font-size:24px}.cutoff p{opacity:.9;font-size:13.5px}
+@media(max-width:1020px){.grid-3{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(2,1fr);gap:10px}.pipe-step{border-radius:14px!important}.pipe-step::after{display:none}}
 </style>
 </head>
 <body>
@@ -253,6 +289,10 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);cursor:poi
       </div>
       <div class="topbar-right">
         <div class="search-box"><span>🔍</span><input id="globalSearch" type="search" placeholder="주문번호, 고객명, 송장 검색"></div>
+        <button class="icon-btn" id="collapseBtn" title="사이드바 접기">☰</button>
+        <button class="btn btn-ghost btn-sm" onclick="openPalette()">⌘K 빠른 실행 <span class="kbd">Ctrl K</span></button>
+        <button class="icon-btn" id="darkBtn" title="다크모드">🌙</button>
+        <button class="icon-btn" id="notiBtn" title="알림">🔔<span class="dot-badge" id="notiBadge">0</span></button>
         <button class="btn btn-ghost btn-sm" onclick="showView('upload')">＋ 주문 가져오기</button>
         <div class="user-chip"><div class="avatar" id="avatarLetter">김</div><div><b id="userName">김태정 사장님</b><span id="userShop">노랑조명 · PRO</span></div></div>
         <button class="btn btn-ghost btn-sm" id="logoutBtn">로그아웃</button>
@@ -265,6 +305,14 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);cursor:poi
         <div class="kpi"><div class="kpi-top">오늘 매출 <span class="kpi-icon" style="background:var(--ok-bg)">💰</span></div><b id="kpiSales">0원</b><div class="delta up" id="kpiSalesDelta">어제 대비 +0%</div></div>
         <div class="kpi"><div class="kpi-top">확인 필요 <span class="kpi-icon" style="background:var(--warn-bg)">⚠️</span></div><b id="kpiIssues" style="color:var(--warn)">0건</b><div class="delta flat">발송 전에 꼭 확인하세요</div></div>
         <div class="kpi"><div class="kpi-top">발송 완료율 <span class="kpi-icon" style="background:var(--info-bg)">🚚</span></div><b id="kpiShipRate">0%</b><div class="delta flat" id="kpiShipDetail">0 / 0건 발송</div></div>
+      </div>
+
+      <div class="cutoff"><div><b id="cutoffTimer">마감 계산 중</b><p>오늘 택배 마감(16:30)까지 남은 시간 · 마감 전 발송 준비 주문을 먼저 처리하세요.</p></div><div style="margin-left:auto;display:flex;gap:9px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" onclick="filterIssues()">확인필요 먼저 보기</button><button class="btn btn-primary btn-sm" onclick="showView('invoice')">송장 변환하기</button></div></div>
+      <div class="pipeline" id="pipeline"></div>
+      <div class="grid-3">
+        <div class="card"><div class="card-head"><h3>🚨 SLA 위험 주문</h3><p>오래됐거나 오류·고액인 주문부터 점수순으로 보여줍니다.</p></div><div id="riskList"></div></div>
+        <div class="card"><div class="card-head"><h3>🕘 최근 활동</h3><p>자동화와 처리 이력입니다.</p></div><div class="timeline" id="activityList"></div></div>
+        <div class="card"><div class="card-head"><h3>📦 재고 경고 · 자동화 건강도</h3><p>인기 상품 재고와 검증 성능 예시입니다.</p></div><div id="stockList"></div><div class="health" style="margin-top:16px"><div><b id="healthAuto">0%</b><span>자동 처리율</span></div><div><b id="healthErr">0%</b><span>오류율</span></div><div><b id="healthTime">0분</b><span>오늘 절약</span></div></div></div>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -311,6 +359,7 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);cursor:poi
           </div>
           <p id="orderSummaryText">주문을 불러오는 중입니다.</p>
         </div>
+        <div class="saved-views"><span class="muted" style="font-weight:800">저장된 보기</span><button class="chip" onclick="savedView('today')">오늘 주문</button><button class="chip" onclick="savedView('issues')">오류만</button><button class="chip" onclick="savedView('high')">고액 주문</button><button class="chip" onclick="savedView('ready')">발송 준비</button><button class="chip" onclick="savedView('all')">전체 초기화</button></div>
         <div class="toolbar" id="statusChips"></div>
         <div class="toolbar">
           <select id="channelFilter"><option value="">전체 채널</option><option>스마트스토어</option><option>쿠팡</option><option>자사몰</option></select>
@@ -485,6 +534,9 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand);cursor:poi
     </div>
   </div>
 </div>
+
+<div class="drawer-back" id="notiDrawer"><aside class="drawer"><div class="card-head"><h3>🔔 알림 센터</h3><div class="spacer"><button class="btn btn-ghost btn-sm" onclick="closeNoti()">닫기</button></div><p>확인필요·마감·재고 알림을 한곳에 모았습니다.</p></div><div id="notiList"></div></aside></div>
+<div class="palette-back" id="palette"><div class="palette"><input id="paletteInput" placeholder="주문번호, 고객명, 메뉴 검색… (Esc 닫기)"><div id="paletteList"></div></div></div>
 <div id="toast"></div>
 
 <script>
@@ -1009,6 +1061,48 @@ function saveSettings(){
 
 loadOrders();
 if(sessionStorage.getItem("of_login")==="1")enterApp();
+
+/* ===== Pro upgrade logic (original implementation) ===== */
+function riskScore(o){let sc=(o.issues?.length||0)*30; if(o.status==="확인필요")sc+=25; if(o.amount>=settings.threshold)sc+=15; const age=(Date.now()-new Date(o.date).getTime())/864e5; if(age>2&&o.status!=="발송완료")sc+=Math.min(30,age*6); if(!o.invoice&&o.status!=="발송완료")sc+=10; return Math.round(sc)}
+function renderPro(){
+ const pipe=$("#pipeline"); if(!pipe)return;
+ pipe.innerHTML=STATUSES.map(st=>{const n=orders.filter(o=>o.status===st).length;const pct=orders.length?Math.round(n/orders.length*100):0;return `<button class="pipe-step" onclick="ui.statusFilter='${st}';ui.page=1;showView('orders');renderOrders()"><span>${st}</span><b>${n}건</b><em style="color:var(--brand)">${pct}%</em></button>`}).join("");
+ const risks=[...orders].filter(o=>o.status!=="발송완료").map(o=>({o,sc:riskScore(o)})).sort((a,b)=>b.sc-a.sc).slice(0,5);
+ $("#riskList").innerHTML=risks.length?risks.map(({o,sc})=>`<button class="risk-row" onclick="openModal('${esc(o.id)}')"><span class="risk-score" style="background:${sc>=60?'var(--bad-bg)':sc>=35?'var(--warn-bg)':'var(--ok-bg)'};color:${sc>=60?'var(--bad)':sc>=35?'var(--warn)':'var(--ok)'}">${sc}</span><span><b>${esc(o.customer)} · ${esc(o.product)}</b><br><span class="muted">${esc(o.id)} · ${esc(o.status)} · ${won(o.amount)} ${o.issues?.length?'· '+esc(o.issues.join(', ')):''}</span></span><span style="margin-left:auto">›</span></button>`).join(""):'<p class="muted">위험 주문이 없어요.</p>';
+ const acts=[["자동 검증 완료",`전체 ${orders.length}건 중 확인필요 ${orders.filter(o=>o.issues?.length).length}건을 걸러냈어요.`],["송장 준비 상태 갱신",`발송 준비 ${orders.filter(o=>!o.issues?.length&&o.status!=="발송완료").length}건이 변환 가능합니다.`],["채널 주문 동기화 예시","스마트스토어·쿠팡 주문이 대시보드에 반영됐어요."],["마감 알림 설정","16:30 택배 마감 전에 위험 주문을 먼저 보여줍니다."]];
+ $("#activityList").innerHTML=acts.map(a=>`<div class="tl-item"><b>${a[0]}</b><p>${a[1]}</p></div>`).join("");
+ const prod={}; orders.forEach(o=>prod[o.product]=(prod[o.product]||0)+o.qty);
+ const stocks=Object.entries(prod).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([name,q],i)=>({name,left:Math.max(2,28-q*2-i*3)}));
+ $("#stockList").innerHTML=stocks.map(x=>`<div class="stock-row"><span>${esc(x.name)}</span><div class="hbar-track"><div class="hbar-fill" style="width:${Math.min(100,x.left*3)}%;background:${x.left<=8?'#dc2626':x.left<=15?'#f59e0b':'#059669'}"></div></div><b>${x.left}개</b></div>`).join("");
+ const ok=orders.filter(o=>!o.issues?.length).length;
+ $("#healthAuto").textContent=(orders.length?Math.round(ok/orders.length*100):0)+"%";
+ $("#healthErr").textContent=(orders.length?Math.round((orders.length-ok)/orders.length*100):0)+"%";
+ $("#healthTime").textContent=Math.round(orders.length*3.6)+"분";
+ const issueN=orders.filter(o=>o.issues?.length).length;
+ const nb=$("#notiBadge"); if(nb)nb.textContent=issueN;
+ const nl=$("#notiList"); if(nl)nl.innerHTML=`<div class="noti"><b>⚠️ 확인필요 ${issueN}건</b><p>송장 누락·중복·주소 오류를 발송 전에 확인하세요.</p><button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="closeNoti();filterIssues()">바로 확인</button></div><div class="noti"><b>🚚 오늘 택배 마감 16:30</b><p>위험 주문부터 처리하면 마감 누락을 줄일 수 있어요.</p></div><div class="noti"><b>📦 재고 경고</b><p>${stocks.filter(x=>x.left<=15).length}개 상품 재고가 15개 이하입니다.</p></div>`;
+ tickCutoff();
+}
+function tickCutoff(){const el=$("#cutoffTimer");if(!el)return;const now=new Date();const end=new Date(now);end.setHours(16,30,0,0);let diff=end-now;if(diff<0){el.textContent="오늘 마감 지남";return}const h=Math.floor(diff/36e5),m=Math.floor(diff%36e5/6e4),sec=Math.floor(diff%6e4/1e3);el.textContent=`마감까지 ${h}시간 ${m}분 ${sec}초`}
+setInterval(tickCutoff,1000);
+function savedView(kind){ui.page=1;ui.search="";const gs=$("#globalSearch");if(gs)gs.value="";if(kind==="issues"){filterIssues();return} if(kind==="ready"){ui.statusFilter="검증완료"}else if(kind==="high"){ui.statusFilter="";ui.sort="amount-desc";$("#sortSelect").value="amount-desc"}else{ui.statusFilter="";ui.sort="date-desc";$("#sortSelect").value="date-desc"} showView("orders");renderOrders();toast(kind==="today"?"오늘 주문 기준으로 정렬했어요.":"저장된 보기를 적용했어요.")}
+function closeNoti(){$("#notiDrawer").classList.remove("open")}
+function openPalette(){$("#palette").classList.add("open");renderPalette("");setTimeout(()=>$("#paletteInput").focus(),30)}
+function closePalette(){$("#palette").classList.remove("open")}
+function renderPalette(q){q=q.trim().toLowerCase();const actions=[["🏠 대시보드","현황 보기","showView('dashboard')"],["🧾 주문 목록","필터·일괄처리","showView('orders')"],["📤 엑셀 업로드","검증 시작","showView('upload')"],["🚚 송장 변환","택배사 양식","showView('invoice')"],["📊 통계","매출·오류 분석","showView('stats')"],["⚙️ 설정","자동화 규칙","showView('settings')"]].filter(a=>!q||a.join(" ").toLowerCase().includes(q));
+ const found=q?orders.filter(o=>(o.id+o.customer+o.product+o.invoice).toLowerCase().includes(q)).slice(0,6):[];
+ $("#paletteList").innerHTML=actions.map(a=>`<button class="palette-item" onclick="closePalette();${a[2]}"><span>${a[0]}<small>${a[1]}</small></span></button>`).join("")+found.map(o=>`<button class="palette-item" onclick="closePalette();openModal('${esc(o.id)}')"><span>🧾 ${esc(o.customer)} · ${esc(o.product)}<small>${esc(o.id)} · ${esc(o.status)} · ${won(o.amount)}</small></span></button>`).join("")+((!actions.length&&!found.length)?'<div class="empty">검색 결과가 없어요</div>':"")}
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette()} if(e.key==="Escape"){closePalette();closeNoti()}});
+document.addEventListener("DOMContentLoaded",()=>{
+ if(localStorage.getItem("of_dark")==="1")document.body.classList.add("dark");
+ const db=$("#darkBtn"); if(db)db.onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("of_dark",document.body.classList.contains("dark")?"1":"0")};
+ const cb=$("#collapseBtn"); if(cb)cb.onclick=()=>document.body.classList.toggle("collapsed");
+ const nb=$("#notiBtn"); if(nb)nb.onclick=()=>{renderPro();$("#notiDrawer").classList.add("open")};
+ const nd=$("#notiDrawer"); if(nd)nd.addEventListener("click",e=>{if(e.target===nd)closeNoti()});
+ const pal=$("#palette"); if(pal)pal.addEventListener("click",e=>{if(e.target===pal)closePalette()});
+ const pi=$("#paletteInput"); if(pi)pi.addEventListener("input",e=>renderPalette(e.target.value));
+});
+const _renderAll=renderAll; renderAll=function(){_renderAll();renderPro()};
 </script>
 </body>
 </html>
