@@ -893,8 +893,16 @@ async function handleFile(file){
     else{
       if(typeof XLSX==="undefined")return toast("엑셀 라이브러리를 불러오지 못했어요. CSV로 저장해 올려주세요.");
       const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});
-      const ws=wb.Sheets[wb.SheetNames[0]];
-      ingestRows(XLSX.utils.sheet_to_json(ws,{defval:""}),file.name);
+      let best=[];
+      for(const sn of wb.SheetNames){
+        const aoa=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:"",raw:false});
+        let hi=aoa.findIndex(r=>r.filter(c=>/주문|상품|수령|구매|배송|연락처|전화|주소|금액|수량/.test(String(c))).length>=2);
+        if(hi<0) hi=0;
+        const head=aoa[hi].map((c,i)=>String(c).trim()||("열"+(i+1)));
+        const rows=aoa.slice(hi+1).filter(r=>r.some(c=>String(c).trim())).map(r=>{const o={};head.forEach((h,i)=>o[h]=r[i]??"");return o;});
+        if(rows.length>best.length) best=rows;
+      }
+      ingestRows(best,file.name);
     }
   }catch(err){console.error(err);toast("파일을 읽지 못했어요. 양식을 확인해 다시 올려주세요.");}
 }
